@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBlog - Modern Tech & Lifestyle Blog</title>
+  <meta name="description" content="NovaBlog is a premium modern blogging platform with fast performance, dark mode, reading mode, search filters, bookmarking, likes, and interactive reading experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-Sx9ERpY91+5Pq9wrO0mqc9K3QmGtz1H8bXWqQ3M0AGi+wPnZanHw8+KqfI8HXCbd+G5j69+ngYbUEYj2045jDw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="loading">
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="skeleton-screen" aria-hidden="true">
+    <div class="skeleton-header"></div>
+    <div class="skeleton-hero"></div>
+    <div class="skeleton-cards"></div>
+  </div>
+  <header class="site-header" id="top">
+    <div class="nav-inner container">
+      <a href="#top" class="logo" aria-label="NovaBlog Home">NovaBlog</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#hero">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#trending">Trending</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Open search panel"><i class="fas fa-search"></i></button>
+        <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button class="icon-button" id="focusToggle" aria-label="Toggle focus mode"><i class="fas fa-dot-circle"></i></button>
+      </div>
+    </div>
+    <div class="search-panel" id="searchPanel">
+      <label for="searchInput" class="sr-only">Search blog posts</label>
+      <input type="search" id="searchInput" placeholder="Search articles, topics or authors..." aria-label="Search blog posts" />
+      <button class="pill-button" id="closeSearch" aria-label="Close search"><i class="fas fa-times"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Premium Blog Platform</p>
+        <h1 id="heroTitle">Read crisp stories, discover thoughtful insights, and stay inspired.</h1>
+        <p>NovaBlog brings elegant reading, powerful tools, and instant personalization for modern creators and curious minds.</p>
+        <div class="hero-buttons">
+          <a href="#featured-posts" class="primary-button">Explore Featured</a>
+          <button class="secondary-button" id="readModeButton">Reading Mode</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Featured story preview">
+        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=900&q=80" alt="Creative workspace and reading" />
+        <div class="hero-card-content">
+          <span>Featured</span>
+          <h2>Designing thoughtful digital experiences for engaged readers.</h2>
+          <p>Discover how modern blogs can blend performance, accessibility and delightful visual storytelling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-panel container" aria-label="Reading and site statistics">
+      <div class="stats-card">
+        <span class="stat-value" id="liveTime">00:00</span>
+        <p>Live Date & Time</p>
+      </div>
+      <div class="stats-card">
+        <span class="stat-value" id="streakCount">0</span>
+        <p>Reading Streak</p>
+      </div>
+      <div class="stats-card">
+        <span class="stat-value" id="viewCounter">0</span>
+        <p>Article Views</p>
+      </div>
+      <div class="stats-card">
+        <span class="stat-value" id="quoteText">"Create. Improve. Repeat."</span>
+        <p>Daily Inspiration</p>
+      </div>
+    </section>
+
+    <section class="content-grid container">
+      <div class="primary-column">
+        <section class="filters" id="categories" aria-labelledby="filterTitle">
+          <div class="filter-header">
+            <h2 id="filterTitle">Discover categories</h2>
+            <div class="accessibility-controls" aria-label="Font size controls">
+              <button class="icon-button" id="fontDecrease" aria-label="Decrease font size">A-</button>
+              <button class="icon-button" id="fontIncrease" aria-label="Increase font size">A+</button>
+              <button class="icon-button" id="contrastToggle" aria-label="Toggle high contrast mode"><i class="fas fa-adjust"></i></button>
+            </div>
+          </div>
+          <div class="category-list" role="group" aria-label="Blog categories">
+            <button class="category-pill active" data-category="all">All</button>
+            <button class="category-pill" data-category="Technology">Technology</button>
+            <button class="category-pill" data-category="AI">AI</button>
+            <button class="category-pill" data-category="Education">Education</button>
+            <button class="category-pill" data-category="Lifestyle">Lifestyle</button>
+          </div>
+        </section>
+
+        <section class="post-grid" id="postGrid" aria-label="Blog posts"></section>
+
+        <section class="newsletter-card" id="newsletter" aria-labelledby="newsletterTitle">
+          <div>
+            <h2 id="newsletterTitle">Join our newsletter</h2>
+            <p>Get email updates for the latest stories, resources and premium insights.</p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form" novalidate>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit" class="primary-button">Subscribe</button>
+          </form>
+        </section>
+
+        <section class="comments-card" id="comments" aria-labelledby="commentsTitle">
+          <h2 id="commentsTitle">Recent comments</h2>
+          <p>Share your thoughts and join the conversation.</p>
+          <ul class="comment-list" id="commentList"></ul>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label class="sr-only" for="commentName">Name</label>
+            <input type="text" id="commentName" placeholder="Your name" required />
+            <label class="sr-only" for="commentText">Comment</label>
+            <textarea id="commentText" rows="4" placeholder="Write a comment" required></textarea>
+            <button type="submit" class="secondary-button">Post Comment</button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="sidebar" aria-label="Sidebar information">
+        <section class="widget card" aria-labelledby="trendingTitle">
+          <h3 id="trendingTitle">Trending posts</h3>
+          <ul id="trendingList"></ul>
+        </section>
+
+        <section class="widget card" aria-labelledby="weatherTitle">
+          <h3 id="weatherTitle">Weather placeholder</h3>
+          <p>Sunny in your imagination. Refresh for fun.</p>
+          <div class="weather-box">
+            <span class="weather-temp">26°C</span>
+            <span class="weather-desc">Clear skies</span>
+          </div>
+        </section>
+
+        <section class="widget card" aria-labelledby="dashboardTitle">
+          <h3 id="dashboardTitle">Reading Dashboard</h3>
+          <div class="dashboard-grid">
+            <div><strong id="dashboardArticles">3</strong><span>Articles</span></div>
+            <div><strong id="dashboardBookmarks">0</strong><span>Bookmarks</span></div>
+            <div><strong id="dashboardLikes">0</strong><span>Likes</span></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="extra-features container" id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">Premium interaction features</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <i class="fas fa-bolt"></i>
+          <h3>Fast loading</h3>
+          <p>Minimal scripts, optimized layout, smooth animations, and instant interactions.</p>
+        </article>
+        <article class="feature-card">
+          <i class="fas fa-star"></i>
+          <h3>Accessible design</h3>
+          <p>Keyboard shortcuts, high contrast, aria labels, and readable typography.</p>
+        </article>
+        <article class="feature-card">
+          <i class="fas fa-heart"></i>
+          <h3>Interactive actions</h3>
+          <p>Save favorites, like posts, share instantly, and enjoy personal site settings.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="footerTitle">
+    <div class="container footer-grid">
+      <div>
+        <h2 id="footerTitle">NovaBlog</h2>
+        <p>Modern blogging platform for thoughtful writers and active readers.</p>
+      </div>
+      <div class="footer-links" aria-label="Quick links">
+        <a href="#hero">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#trending">Trending</a>
+        <a href="#newsletter">Subscribe</a>
+      </div>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 NovaBlog. Crafted for accessible storytelling.</p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>
