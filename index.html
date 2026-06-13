@@ -1,205 +1,386 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaBlog - Modern Tech & Lifestyle Blog</title>
-  <meta name="description" content="NovaBlog is a premium modern blogging platform with fast performance, dark mode, reading mode, search filters, bookmarking, likes, and interactive reading experience." />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- SEO Meta Tags -->
+  <title>Luminary Blog — Ideas That Illuminate</title>
+  <meta name="description" content="Luminary Blog is your go-to destination for thoughtful articles on Technology, Artificial Intelligence, and modern Lifestyle. Discover ideas that illuminate." />
+  <meta name="keywords" content="blog, technology, AI, artificial intelligence, lifestyle, articles, ideas" />
+  <meta name="author" content="Luminary Blog" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luminary Blog — Ideas That Illuminate" />
+  <meta property="og:description" content="Thoughtful articles on Technology, AI, and modern Lifestyle." />
+  <meta property="og:site_name" content="Luminary Blog" />
+
+  <!-- Favicon (emoji-based SVG, no external dependency) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+
+  <!-- Google Fonts — trusted resource only -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-Sx9ERpY91+5Pq9wrO0mqc9K3QmGtz1H8bXWqQ3M0AGi+wPnZanHw8+KqfI8HXCbd+G5j69+ngYbUEYj2045jDw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="loading">
-  <div class="progress-bar" aria-hidden="true"></div>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <div class="skeleton-screen" aria-hidden="true">
-    <div class="skeleton-header"></div>
-    <div class="skeleton-hero"></div>
-    <div class="skeleton-cards"></div>
-  </div>
-  <header class="site-header" id="top">
-    <div class="nav-inner container">
-      <a href="#top" class="logo" aria-label="NovaBlog Home">NovaBlog</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#hero">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#trending">Trending</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-button" id="searchToggle" aria-label="Open search panel"><i class="fas fa-search"></i></button>
-        <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
-        <button class="icon-button" id="focusToggle" aria-label="Toggle focus mode"><i class="fas fa-dot-circle"></i></button>
-      </div>
-    </div>
-    <div class="search-panel" id="searchPanel">
-      <label for="searchInput" class="sr-only">Search blog posts</label>
-      <input type="search" id="searchInput" placeholder="Search articles, topics or authors..." aria-label="Search blog posts" />
-      <button class="pill-button" id="closeSearch" aria-label="Close search"><i class="fas fa-times"></i></button>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow">Premium Blog Platform</p>
-        <h1 id="heroTitle">Read crisp stories, discover thoughtful insights, and stay inspired.</h1>
-        <p>NovaBlog brings elegant reading, powerful tools, and instant personalization for modern creators and curious minds.</p>
-        <div class="hero-buttons">
-          <a href="#featured-posts" class="primary-button">Explore Featured</a>
-          <button class="secondary-button" id="readModeButton">Reading Mode</button>
+<body>
+
+  <!-- ── Reading Progress Bar ── -->
+  <div id="progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <a href="#" class="nav-logo" id="nav-logo" aria-label="Luminary Blog Home">
+      <div class="nav-logo-icon" aria-hidden="true">✦</div>
+      <span class="nav-logo-text">Luminary</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-links" role="list">
+      <li><a href="#" class="nav-link active" data-page="home" id="nav-home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="categories" id="nav-categories">Categories</a></li>
+      <li><a href="#" class="nav-link" data-page="about" id="nav-about">About</a></li>
+      <li><a href="#" class="nav-link" data-page="contact" id="nav-contact">Contact</a></li>
+    </ul>
+
+    <!-- Controls -->
+    <div class="nav-controls">
+      <!-- Dark Mode Toggle -->
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+        <div class="toggle-track">
+          <div class="toggle-thumb">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Hamburger (Mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <ul role="list">
+      <li><a href="#" class="nav-link mobile active" data-page="home">🏠 Home</a></li>
+      <li><a href="#" class="nav-link mobile" data-page="categories">🗂 Categories</a></li>
+      <li><a href="#" class="nav-link mobile" data-page="about">👤 About</a></li>
+      <li><a href="#" class="nav-link mobile" data-page="contact">✉️ Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <!-- Animated background blobs -->
+    <div class="hero-bg-blob hero-blob-1" aria-hidden="true"></div>
+    <div class="hero-bg-blob hero-blob-2" aria-hidden="true"></div>
+    <div class="hero-bg-blob hero-blob-3" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>✦</span> Where Ideas Come to Life
+      </div>
+
+      <h1 class="hero-title">
+        Stories That<br/>
+        <span class="highlight">Illuminate</span> &amp;<br/>
+        Inspire Minds
+      </h1>
+
+      <p class="hero-desc">
+        Explore curated articles on Technology, Artificial Intelligence, and modern Lifestyle —
+        written for curious minds who want to stay ahead of the curve.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn-primary" id="hero-read-btn" aria-label="Start reading blog posts">
+          <span>Start Reading</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button class="btn-secondary" id="hero-explore-btn" aria-label="Explore all categories">
+          <span aria-hidden="true">🗂</span> Explore Categories
+        </button>
+      </div>
+
+      <div class="hero-stats" aria-label="Blog statistics">
+        <div class="hero-stat">
+          <span class="stat-value">3+</span>
+          <span class="stat-label">Articles</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">Ideas</span>
         </div>
       </div>
-      <div class="hero-card" aria-label="Featured story preview">
-        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=900&q=80" alt="Creative workspace and reading" />
-        <div class="hero-card-content">
-          <span>Featured</span>
-          <h2>Designing thoughtful digital experiences for engaged readers.</h2>
-          <p>Discover how modern blogs can blend performance, accessibility and delightful visual storytelling.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="main-content" id="main-content" role="main">
+
+    <!-- ── BLOG SECTION ── -->
+    <section class="blog-section active" id="section-home" aria-label="Blog posts">
+
+      <!-- Reading Mode Bar -->
+      <div class="reading-mode-bar reveal" id="reading-mode-bar" aria-label="Reading mode controls">
+        <div class="reading-mode-label">
+          <span aria-hidden="true">📖</span>
+          <span>Focus on what matters — reading mode removes distractions.</span>
+        </div>
+        <button class="reading-toggle-btn" id="reading-toggle" aria-pressed="false" aria-label="Toggle reading mode">
+          <span aria-hidden="true">🎯</span>
+          <span id="reading-btn-text">Enable Reading Mode</span>
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrapper reveal" id="search-wrapper">
+        <div class="section-header">
+          <div class="section-title-group">
+            <p class="section-eyebrow">Discover</p>
+            <h2 class="section-title">Latest Articles</h2>
+          </div>
+        </div>
+
+        <div class="search-container" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label for="search-input" class="sr-only">Search blog posts</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search articles by title, author, or keyword…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search articles"
+          />
+          <button class="search-clear" id="search-clear" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-wrapper reveal" id="filter-wrapper" aria-label="Category filters">
+        <p class="filter-label">Filter by category</p>
+        <div class="filter-buttons" role="group" aria-label="Category filter buttons">
+          <button class="filter-btn active" data-filter="all" id="filter-all" aria-pressed="true">
+            <span class="filter-dot"></span>
+            <span>All Posts</span>
+          </button>
+          <button class="filter-btn" data-filter="Technology" id="filter-technology" aria-pressed="false">
+            <span class="filter-dot"></span>
+            <span>💻 Technology</span>
+          </button>
+          <button class="filter-btn" data-filter="AI" id="filter-ai" aria-pressed="false">
+            <span class="filter-dot"></span>
+            <span>🤖 AI</span>
+          </button>
+          <button class="filter-btn" data-filter="Lifestyle" id="filter-lifestyle" aria-pressed="false">
+            <span class="filter-dot"></span>
+            <span>🌿 Lifestyle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts Grid -->
+      <div class="posts-grid" id="posts-grid" role="list" aria-label="Blog posts">
+        <!-- Cards injected by JavaScript -->
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" id="no-results" aria-live="polite" aria-label="No results message">
+        <span class="emoji" aria-hidden="true">🔭</span>
+        <h3>No articles found</h3>
+        <p>Try a different search term or filter.</p>
+      </div>
+
+    </section>
+
+    <!-- ── CATEGORIES SECTION ── -->
+    <section class="categories-section" id="section-categories" aria-label="Categories">
+      <div class="section-header reveal">
+        <div class="section-title-group">
+          <p class="section-eyebrow">Browse</p>
+          <h2 class="section-title">All Categories</h2>
+        </div>
+      </div>
+      <div class="categories-grid reveal" id="categories-grid">
+        <div class="category-card" data-category="Technology" id="cat-card-technology" role="button" tabindex="0" aria-label="View Technology articles">
+          <span class="category-icon" aria-hidden="true">💻</span>
+          <h3>Technology</h3>
+          <p>Exploring the tools and trends shaping our digital future.</p>
+          <span class="category-count">1 Article</span>
+        </div>
+        <div class="category-card" data-category="AI" id="cat-card-ai" role="button" tabindex="0" aria-label="View AI articles">
+          <span class="category-icon" aria-hidden="true">🤖</span>
+          <h3>Artificial Intelligence</h3>
+          <p>Deep dives into machine learning, LLMs, and AI innovation.</p>
+          <span class="category-count">1 Article</span>
+        </div>
+        <div class="category-card" data-category="Lifestyle" id="cat-card-lifestyle" role="button" tabindex="0" aria-label="View Lifestyle articles">
+          <span class="category-icon" aria-hidden="true">🌿</span>
+          <h3>Lifestyle</h3>
+          <p>Tips and insights for living mindfully and productively.</p>
+          <span class="category-count">1 Article</span>
         </div>
       </div>
     </section>
 
-    <section class="stats-panel container" aria-label="Reading and site statistics">
-      <div class="stats-card">
-        <span class="stat-value" id="liveTime">00:00</span>
-        <p>Live Date & Time</p>
+    <!-- ── ABOUT SECTION ── -->
+    <section class="about-section" id="section-about" aria-label="About Luminary Blog">
+      <div class="info-card reveal">
+        <h2>About Luminary</h2>
+        <p>
+          <strong>Luminary</strong> is an independent blog dedicated to publishing thoughtful, well-researched content
+          on the topics that matter most in today's fast-moving world — Technology, Artificial Intelligence, and mindful Lifestyle.
+        </p>
+        <p>
+          We believe that the best ideas are those that are clearly communicated, intellectually honest,
+          and genuinely useful. Our mission is to make complex topics accessible to curious, intelligent readers
+          without dumbing things down.
+        </p>
+        <p>
+          Every article is written by a passionate contributor who cares deeply about their subject.
+          No sponsored posts, no clickbait — just ideas worth sharing.
+        </p>
+        <div class="tag-group">
+          <span class="info-tag">💡 Independent</span>
+          <span class="info-tag">🔍 Research-backed</span>
+          <span class="info-tag">🚫 No Ads</span>
+          <span class="info-tag">✦ Quality First</span>
+        </div>
       </div>
-      <div class="stats-card">
-        <span class="stat-value" id="streakCount">0</span>
-        <p>Reading Streak</p>
-      </div>
-      <div class="stats-card">
-        <span class="stat-value" id="viewCounter">0</span>
-        <p>Article Views</p>
-      </div>
-      <div class="stats-card">
-        <span class="stat-value" id="quoteText">"Create. Improve. Repeat."</span>
-        <p>Daily Inspiration</p>
+    </section>
+
+    <!-- ── CONTACT SECTION ── -->
+    <section class="contact-section" id="section-contact" aria-label="Contact information">
+      <div class="info-card reveal">
+        <h2>Get in Touch</h2>
+        <p>
+          Have a story idea, a correction to suggest, or just want to say hello?
+          We'd love to hear from you! The Luminary team is always open to thoughtful conversations.
+        </p>
+        <p>
+          Whether you're a reader with a question, a writer interested in contributing,
+          or simply someone who loves good writing — your message is always welcome.
+        </p>
+        <div class="contact-form-note" role="note" aria-label="Safety notice">
+          <span aria-hidden="true">🔒</span>
+          <span>
+            <strong>Privacy first.</strong> Luminary does not collect personal data, passwords, or payment information.
+            For inquiries, reach out through our social channels linked in the footer.
+          </span>
+        </div>
+        <div class="tag-group">
+          <span class="info-tag">✉️ Open to Contributors</span>
+          <span class="info-tag">🤝 Partnerships</span>
+          <span class="info-tag">🐛 Bug Reports</span>
+        </div>
       </div>
     </section>
 
-    <section class="content-grid container">
-      <div class="primary-column">
-        <section class="filters" id="categories" aria-labelledby="filterTitle">
-          <div class="filter-header">
-            <h2 id="filterTitle">Discover categories</h2>
-            <div class="accessibility-controls" aria-label="Font size controls">
-              <button class="icon-button" id="fontDecrease" aria-label="Decrease font size">A-</button>
-              <button class="icon-button" id="fontIncrease" aria-label="Increase font size">A+</button>
-              <button class="icon-button" id="contrastToggle" aria-label="Toggle high contrast mode"><i class="fas fa-adjust"></i></button>
-            </div>
-          </div>
-          <div class="category-list" role="group" aria-label="Blog categories">
-            <button class="category-pill active" data-category="all">All</button>
-            <button class="category-pill" data-category="Technology">Technology</button>
-            <button class="category-pill" data-category="AI">AI</button>
-            <button class="category-pill" data-category="Education">Education</button>
-            <button class="category-pill" data-category="Lifestyle">Lifestyle</button>
-          </div>
-        </section>
-
-        <section class="post-grid" id="postGrid" aria-label="Blog posts"></section>
-
-        <section class="newsletter-card" id="newsletter" aria-labelledby="newsletterTitle">
-          <div>
-            <h2 id="newsletterTitle">Join our newsletter</h2>
-            <p>Get email updates for the latest stories, resources and premium insights.</p>
-          </div>
-          <form id="newsletterForm" class="newsletter-form" novalidate>
-            <label class="sr-only" for="newsletterEmail">Email address</label>
-            <input type="email" id="newsletterEmail" placeholder="Enter your email" autocomplete="email" required />
-            <button type="submit" class="primary-button">Subscribe</button>
-          </form>
-        </section>
-
-        <section class="comments-card" id="comments" aria-labelledby="commentsTitle">
-          <h2 id="commentsTitle">Recent comments</h2>
-          <p>Share your thoughts and join the conversation.</p>
-          <ul class="comment-list" id="commentList"></ul>
-          <form id="commentForm" class="comment-form" novalidate>
-            <label class="sr-only" for="commentName">Name</label>
-            <input type="text" id="commentName" placeholder="Your name" required />
-            <label class="sr-only" for="commentText">Comment</label>
-            <textarea id="commentText" rows="4" placeholder="Write a comment" required></textarea>
-            <button type="submit" class="secondary-button">Post Comment</button>
-          </form>
-        </section>
-      </div>
-
-      <aside class="sidebar" aria-label="Sidebar information">
-        <section class="widget card" aria-labelledby="trendingTitle">
-          <h3 id="trendingTitle">Trending posts</h3>
-          <ul id="trendingList"></ul>
-        </section>
-
-        <section class="widget card" aria-labelledby="weatherTitle">
-          <h3 id="weatherTitle">Weather placeholder</h3>
-          <p>Sunny in your imagination. Refresh for fun.</p>
-          <div class="weather-box">
-            <span class="weather-temp">26°C</span>
-            <span class="weather-desc">Clear skies</span>
-          </div>
-        </section>
-
-        <section class="widget card" aria-labelledby="dashboardTitle">
-          <h3 id="dashboardTitle">Reading Dashboard</h3>
-          <div class="dashboard-grid">
-            <div><strong id="dashboardArticles">3</strong><span>Articles</span></div>
-            <div><strong id="dashboardBookmarks">0</strong><span>Bookmarks</span></div>
-            <div><strong id="dashboardLikes">0</strong><span>Likes</span></div>
-          </div>
-        </section>
-      </aside>
-    </section>
-
-    <section class="extra-features container" id="about" aria-labelledby="aboutTitle">
-      <h2 id="aboutTitle">Premium interaction features</h2>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <i class="fas fa-bolt"></i>
-          <h3>Fast loading</h3>
-          <p>Minimal scripts, optimized layout, smooth animations, and instant interactions.</p>
-        </article>
-        <article class="feature-card">
-          <i class="fas fa-star"></i>
-          <h3>Accessible design</h3>
-          <p>Keyboard shortcuts, high contrast, aria labels, and readable typography.</p>
-        </article>
-        <article class="feature-card">
-          <i class="fas fa-heart"></i>
-          <h3>Interactive actions</h3>
-          <p>Save favorites, like posts, share instantly, and enjoy personal site settings.</p>
-        </article>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer" id="contact" aria-labelledby="footerTitle">
-    <div class="container footer-grid">
-      <div>
-        <h2 id="footerTitle">NovaBlog</h2>
-        <p>Modern blogging platform for thoughtful writers and active readers.</p>
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" id="footer-logo" aria-label="Luminary Blog">
+            <div class="nav-logo-icon" aria-hidden="true">✦</div>
+            <span class="nav-logo-text">Luminary</span>
+          </a>
+          <p>Ideas that illuminate. A modern blog exploring Technology, AI, and mindful Lifestyle — with no fluff, no ads, just ideas worth reading.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="nav-link" data-page="home" id="footer-nav-home">🏠 Home</a></li>
+            <li><a href="#" class="nav-link" data-page="categories" id="footer-nav-categories">🗂 Categories</a></li>
+            <li><a href="#" class="nav-link" data-page="about" id="footer-nav-about">👤 About</a></li>
+            <li><a href="#" class="nav-link" data-page="contact" id="footer-nav-contact">✉️ Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#" class="footer-cat-link" data-filter="Technology" id="footer-cat-tech">💻 Technology</a></li>
+            <li><a href="#" class="footer-cat-link" data-filter="AI" id="footer-cat-ai">🤖 Artificial Intelligence</a></li>
+            <li><a href="#" class="footer-cat-link" data-filter="Lifestyle" id="footer-cat-lifestyle">🌿 Lifestyle</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links" aria-label="Quick links">
-        <a href="#hero">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#trending">Trending</a>
-        <a href="#newsletter">Subscribe</a>
-      </div>
-      <div class="footer-social" aria-label="Social media links">
-        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> <strong>Luminary Blog</strong>. Crafted with ✦ and coffee.
+        </p>
+
+        <!-- Social Icons (static, no external API) -->
+        <div class="social-icons" aria-label="Social media links (decorative)">
+          <span class="social-icon" role="img" aria-label="Twitter / X" title="Twitter">𝕏</span>
+          <span class="social-icon" role="img" aria-label="GitHub" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.091.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.154-1.11-1.461-1.11-1.461-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.087.636-1.337-2.22-.252-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+            </svg>
+          </span>
+          <span class="social-icon" role="img" aria-label="LinkedIn" title="LinkedIn">in</span>
+          <span class="social-icon" role="img" aria-label="RSS Feed" title="RSS">&#9636;</span>
+        </div>
       </div>
     </div>
-    <p class="footer-copy">&copy; 2026 NovaBlog. Crafted for accessible storytelling.</p>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-  <script src="script.js"></script>
+  <!-- ── Back to Top Button ── -->
+  <button id="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <!-- ── Article Modal ── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-hidden="true">
+    <div class="modal-box-wrapper" style="position:relative;max-width:700px;width:100%;">
+      <button class="modal-close" id="modal-close" aria-label="Close article">✕</button>
+      <div class="modal-box" id="modal-box" tabindex="-1">
+        <img class="modal-img" id="modal-img" src="" alt="" role="presentation" />
+        <div class="modal-body">
+          <span class="modal-category" id="modal-category"></span>
+          <h2 class="modal-title" id="modal-title-text"></h2>
+          <div class="modal-meta" id="modal-meta" aria-label="Article metadata"></div>
+          <div class="modal-divider" aria-hidden="true"></div>
+          <div class="modal-text" id="modal-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
 </body>
 </html>
